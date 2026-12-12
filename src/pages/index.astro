@@ -1,0 +1,254 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import TrustBand from '../components/TrustBand.astro';
+import Faq from '../components/Faq.astro';
+import FinalCta from '../components/FinalCta.astro';
+import Seg from '../components/Seg.astro';
+import {
+  SITE, businessSchema, websiteSchema, webPageSchema, faqSchema, howToSchema, graphSchema,
+} from '../data/site.ts';
+
+// Source of truth: paste-updates/01-homepage.md (verbatim).
+const title = 'Water Damage Restoration Apopka, FL | 24/7 Crew (407) 787-9139';
+const description = 'Water on the floor, through the ceiling or out of the AC closet? A crew comes any hour to Apopka homes in 32703 and 32712. Extraction, drying and claim records.';
+const canonical = `${SITE.domain}/`;
+
+const h1 = 'Water Damage Restoration in Apopka, FL';
+const intro = [
+  { t: 'In an Apopka home, the water almost always goes one of three places. It spreads across the slab and soaks the baseboards, it drips out of the AC closet into the hallway carpet, or it comes through the ceiling under the attic air handler. We get it out, find everywhere it went, dry the house to measured readings and give you the records your adjuster will ask for. Any hour: (407) 787-9139.' },
+];
+const chips = [
+  'A person answers 24/7',
+  'Crew sent the same call',
+  'Daily moisture readings',
+  'Photo records for your claim',
+];
+
+const whyCards = [
+  { title: 'Block on slab, no crawl space', body: [{ t: 'Water has nowhere to drain, so it spreads under the baseboards and wicks up the drywall.' }] },
+  { title: 'The AC runs most of the year', body: [{ t: 'Condensate lines clog with algae, pans rust through, and float switches fail.' }] },
+  { title: 'Humidity and heat', body: [{ t: 'Wet drywall and carpet pad can start growing mold within 24 to 48 hours.' }] },
+  { title: 'Sandy soil and a high water table', body: [{ t: 'Near Lake Apopka and the Wekiva River basin, heavy summer storms fill the retention ponds and push water toward low lots.' }] },
+  { title: 'Septic outside the core', body: [{ t: 'Many homes toward Zellwood, Plymouth and Kelly Park are on septic, and heavy rain floods the drain field.' }] },
+];
+
+const serviceCards = [
+  { title: 'AC overflow', body: [
+    { t: 'Hallway closets, attic air handlers and the ceilings under them. See ' },
+    { t: 'AC leak water damage in Apopka', href: '/ac-leak-water-damage' },
+    { t: '.' },
+  ] },
+  { title: 'Standing water and wet floors', body: [
+    { t: 'Carpet, LVP, tile and the slab underneath. See ' },
+    { t: 'emergency water extraction in Apopka', href: '/emergency-water-extraction' },
+    { t: '.' },
+  ] },
+  { title: 'Pipes, water heaters and appliances', body: [
+    { t: 'Split supply lines, garage tank failures, washer hoses and ice maker lines. See ' },
+    { t: 'burst pipe and water heater leaks in Apopka', href: '/burst-pipe-water-damage' },
+    { t: '.' },
+  ] },
+  { title: 'Leaks under the slab', body: [
+    { t: 'Warm floors, damp carpet and a water bill that jumped. See ' },
+    { t: 'slab leak water damage', href: '/slab-leak-water-damage' },
+    { t: '.' },
+  ] },
+  { title: 'Ceilings, roofs and storms', body: [
+    { t: 'Brown rings, sagging drywall and wind-driven rain. See ' },
+    { t: 'ceiling water damage repair', href: '/ceiling-water-damage-repair' },
+    { t: '.' },
+  ] },
+  { title: 'Rising water', body: [
+    { t: 'Overflowing retention ponds and flooded garages. See ' },
+    { t: 'flood damage cleanup', href: '/flood-damage-cleanup' },
+    { t: '.' },
+  ] },
+  { title: 'Sewage and septic backups', body: [
+    { t: 'See ' },
+    { t: 'sewage backup cleanup', href: '/sewage-backup-cleanup' },
+    { t: '.' },
+  ] },
+  { title: 'Mold', body: [
+    { t: 'Inspection and removal. See ' },
+    { t: 'mold remediation', href: '/mold-remediation' },
+    { t: '.' },
+  ] },
+  { title: 'Manufactured homes', body: [
+    { t: 'Soft floors and belly wrap leaks. See ' },
+    { t: 'mobile home water damage', href: '/mobile-home-water-damage' },
+    { t: '.' },
+  ] },
+  { title: 'Businesses and nurseries', body: [
+    { t: 'See ' },
+    { t: 'commercial water damage', href: '/commercial-water-damage' },
+    { t: '.' },
+  ] },
+];
+
+const steps = [
+  { text: 'A person answers, asks where the water is coming from and which rooms are wet, and sends a crew.' },
+  { text: 'The crew confirms the water is off, checks for electrical hazards and works out what kind of water it is: clean, gray or black.' },
+  { text: 'Meters and a thermal camera map where the water traveled behind the walls and under the floor.' },
+  { text: 'Truck-mounted and portable extractors pull the water out.' },
+  { text: 'Only what cannot be dried comes out: soaked pad, swollen baseboard, drywall below the wet line.' },
+  { text: 'Air movers and dehumidifiers run with readings every day. See ', link: { t: 'structural drying', href: '/structural-drying' }, tail: '.' },
+  { text: 'Surfaces are cleaned and treated, then the rooms are rebuilt.' },
+];
+
+const waterCards = [
+  { title: 'Clean', body: [{ t: 'a supply line, water heater or ice maker line. Usually the fastest to dry.' }] },
+  { title: 'Gray', body: [{ t: 'washer discharge, dishwasher overflow, or AC condensate that sat in a pan. It needs cleaning and an antimicrobial treatment.' }] },
+  { title: 'Black', body: [{ t: 'sewage, septic and any water that rose from outside. Porous materials it touched come out.' }] },
+];
+
+const faqs = [
+  { q: 'How long does drying take?', a: 'Three to five days for most homes. Slabs, hardwood and multi-room losses take longer in this humidity.' },
+  { q: 'Can I stay home during the work?', a: 'For most clean-water jobs, yes. With sewage, large losses, or anyone in the house with breathing problems, it is safer to stay somewhere else until the cleaning is done.' },
+  { q: 'Will mold grow?', a: 'It can within 24 to 48 hours. Fast extraction and dehumidification are the best prevention.' },
+  { q: 'Is AC water dangerous?', a: 'Once it has sat in a pan, it counts as gray water. It should be extracted and the area treated.' },
+];
+
+const heroImage = {
+  src: '/images/hero-water-damage-restoration-apopka.jpg',
+  srcset: '/images/hero-water-damage-restoration-apopka-700.jpg 700w, /images/hero-water-damage-restoration-apopka.jpg 1200w',
+  webpSrcset: '/images/hero-water-damage-restoration-apopka-700.webp 700w, /images/hero-water-damage-restoration-apopka.webp 1200w',
+  alt: 'Water damage restoration crew with extraction equipment inside a clean, dry Apopka home',
+  width: 1200,
+  height: 1020,
+};
+
+const jsonLd = graphSchema([
+  businessSchema(),
+  websiteSchema(),
+  webPageSchema({ canonical, title, description, image: heroImage.src }),
+  faqSchema(faqs),
+  howToSchema('What happens after I call?', steps.map((s) => ({
+    text: s.link ? `${s.text}${s.link.t}${s.tail}` : s.text,
+  }))),
+]);
+---
+<Base title={title} description={description} canonical={canonical}
+      ogImage="/images/og-water-damage-restoration-apopka.jpg" ogImageAlt={heroImage.alt}
+      jsonLd={jsonLd} currentPath="/">
+  <Hero h1={h1} intro={intro} image={heroImage} />
+  <TrustBand chips={chips} />
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>What should I do first when I find water in my Apopka home?</h2>
+      </div>
+      <div class="prose">
+        <p>Shut off the water, cut the power to any wet room, move rugs, electronics and papers off the floor, take photos, and call. The main shutoff on most Apopka block homes is where the line comes in, near the front hose bib or in the garage. If you cannot find it, the City of Apopka or Orange County Utilities meter box near the street has a valve too. Keep the windows shut. Outside air here is usually wetter than inside.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ice">
+    <div class="container">
+      <div class="section-head">
+        <h2>Why does water damage move so fast in Apopka?</h2>
+      </div>
+      <div class="cards-3">
+        {whyCards.map((c) => (
+          <div class="card">
+            <h3>{c.title}</h3>
+            <p><Seg segments={c.body} /></p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>What water damage services do Apopka homeowners call us for?</h2>
+      </div>
+      <div class="cards-3">
+        {serviceCards.map((c) => (
+          <div class="card">
+            <h3>{c.title}</h3>
+            <p><Seg segments={c.body} /></p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="container">
+      <div class="section-head">
+        <h2>What happens after I call?</h2>
+      </div>
+      <div class="steps steps--dark">
+        {steps.map((s, i) => (
+          <div class="step">
+            <span class="num">{i + 1}</span>
+            <p>{s.text}{s.link && <a href={s.link.href}>{s.link.t}</a>}{s.tail}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Is it clean water, gray water or black water?</h2>
+      </div>
+      <div class="cards-3">
+        {waterCards.map((c) => (
+          <div class="card">
+            <h3>{c.title}</h3>
+            <p><Seg segments={c.body} /></p>
+          </div>
+        ))}
+      </div>
+      <div class="prose" style="margin-top:32px">
+        <p>Clean water does not stay clean. After about 48 hours in a warm Apopka house, it can turn into gray or black water.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ice">
+    <div class="container">
+      <div class="section-head">
+        <h2>Does homeowners insurance cover water damage in Florida?</h2>
+      </div>
+      <div class="prose">
+        <p>Most Florida policies cover sudden, accidental water, such as a burst pipe or a failed water heater. Slow leaks, wear and tear, and rising flood water are usually excluded, and sewer backup often needs an endorsement. Under current Florida rules you file and manage your own claim, so we give you the photos, daily readings and a detailed scope to support it. More on that in <a href="/resources/who-pays-for-water-damage-florida">who pays for water damage in Florida</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="split">
+        <div>
+          <div class="section-head">
+            <h2>Which parts of Apopka do you cover?</h2>
+          </div>
+          <div class="prose">
+            <p>All of 32703 and 32712: downtown along Main Street and Park Avenue, Errol Estate, South Apopka, Clarcona, the neighborhoods off Rock Springs Road, Kelly Park Road and Ocoee-Apopka Road, and the area near Wekiwa Springs State Park, Zellwood and Plymouth. Crews move on US-441, SR-429 (the Wekiva Parkway), SR-414 and SR-436, so it is the same response whether you are in a 1970s block house near the Apopka Amphitheater or a newer build near the Northwest Recreation Complex.</p>
+          </div>
+        </div>
+        <div class="split-photo">
+          <picture>
+            <source type="image/webp" srcset="/images/restored-living-room-apopka-home-700.webp 700w, /images/restored-living-room-apopka-home.webp 1080w" sizes="(max-width: 1020px) 100vw, 540px" />
+            <img src="/images/restored-living-room-apopka-home.jpg"
+                 srcset="/images/restored-living-room-apopka-home-700.jpg 700w, /images/restored-living-room-apopka-home.jpg 1080w"
+                 sizes="(max-width: 1020px) 100vw, 540px"
+                 alt="Bright restored living room with new wood flooring in an Apopka home"
+                 width="1080" height="810" loading="lazy" />
+          </picture>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Faq heading="Common questions" faqs={faqs} />
+  <FinalCta heading="Water in your home right now?"
+            line={[{ t: 'Call (407) 787-9139 and a crew heads your way.' }]} />
+</Base>

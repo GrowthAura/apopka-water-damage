@@ -1,0 +1,214 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import TrustBand from '../components/TrustBand.astro';
+import Section from '../components/Section.astro';
+import Cards from '../components/Cards.astro';
+import Steps from '../components/Steps.astro';
+import CheckList from '../components/CheckList.astro';
+import SplitImage from '../components/SplitImage.astro';
+import Faq from '../components/Faq.astro';
+import FinalCta from '../components/FinalCta.astro';
+import Seg from '../components/Seg.astro';
+import {
+  SITE, businessSchema, websiteSchema, webPageSchema, serviceSchema,
+  faqSchema, howToSchema, graphSchema,
+} from '../data/site.ts';
+
+// Source of truth: paste-updates/02-ac-leak-water-damage.md (verbatim).
+const title = 'AC Leak Water Damage Apopka, FL | Air Handler & Drain Line Overflow';
+const description = 'AC closet flooding the hallway, or a stain under the attic air handler? We dry the closet, walls and ceiling and treat for mold in Apopka homes. 24/7: (407) 787-9139.';
+const canonical = `${SITE.domain}/ac-leak-water-damage`;
+
+const h1 = 'AC Leak Water Damage in Apopka, FL';
+const intro = [
+  { t: 'In Florida homes, the air conditioner is the most common source of water damage, and the easiest to miss. On a humid Apopka day, a central system can pull 10 to 20 gallons out of the air, and all of it has to go down one small PVC line. When that line clogs, the water ends up in your closet, your hallway carpet or the ceiling below the attic unit. We dry it out, find out how far it went, and treat the area for mold.' },
+];
+const chips = [
+  'Closet, hallway and ceiling dried',
+  'Adjoining rooms checked, not just the closet',
+  'Antimicrobial treatment every time',
+  'You get a note on what failed for your HVAC tech',
+];
+
+const whereCards = [
+  { title: 'Hallway or interior closet (typical of single-story block homes)', body: [
+    { t: 'the water soaks the closet platform, runs under the door into the hallway carpet, and wicks into the drywall of every room that shares a wall with the closet. The bedroom next door often shows it first.' },
+  ] },
+  { title: 'Attic (two-story and newer homes)', body: [
+    { t: 'a rusted secondary pan lets the water into the insulation, then into the ceiling. The first sign is a brown ring, a paint bubble, or a drip from a light or vent. See ' },
+    { t: 'ceiling water damage repair in Apopka', href: '/ceiling-water-damage-repair' },
+    { t: '.' },
+  ] },
+  { title: 'Garage', body: [
+    { t: 'the water pools on the slab and runs under the door into the house.' },
+  ] },
+  { title: 'Sweating ducts', body: [
+    { t: 'poorly insulated attic ducts drip in high humidity and stain the ceiling around the supply vents.' },
+  ] },
+  { title: 'Manufactured homes', body: [
+    { t: 'the air handler often sits over particleboard, and a slow overflow softens the floor around the closet. See ' },
+    { t: 'mobile home water damage', href: '/mobile-home-water-damage' },
+    { t: '.' },
+  ] },
+];
+
+const warningSigns = [
+  [{ t: 'Water in the secondary pan or around the base of the unit' }],
+  [{ t: 'A musty smell from the AC closet or the return when the system kicks on' }],
+  [{ t: 'Carpet near the closet that feels cool, damp or crunchy' }],
+  [{ t: 'Swelling baseboards or bubbling paint near the unit' }],
+  [{ t: 'Water dripping from the emergency drain line above a window outside. That means the main line is clogged.' }],
+  [{ t: 'The AC shutting itself off, because a float switch tripped' }],
+  [{ t: 'Rust on the bottom of the cabinet or the pan' }],
+];
+
+const causes = [
+  [{ t: 'A rusted or cracked drain pan' }],
+  [{ t: 'A failed float switch that does not shut the unit off' }],
+  [{ t: 'A drain line fitting that slipped apart, often after recent HVAC work' }],
+  [{ t: 'A frozen coil (from a dirty filter or low refrigerant) melting all at once' }],
+  [{ t: 'A dead condensate pump in homes that use a pump instead of a gravity line' }],
+];
+
+const steps = [
+  { lead: 'Shut down:', body: [{ t: 'the system off, and the pan and float switch checked.' }] },
+  { lead: 'Map the moisture:', body: [{ t: 'meters and thermal imaging in the closet, the hallway, the adjoining rooms and the ceiling. It is usually farther than it looks.' }] },
+  { body: [
+    { t: 'Extract from the closet, the hallway and the adjoining rooms. See ' },
+    { t: 'emergency water extraction', href: '/emergency-water-extraction' },
+    { t: '.' },
+  ] },
+  { lead: 'Remove what cannot be saved:', body: [{ t: 'soaked pad, swollen baseboard, wet insulation, crumbling drywall. Condensate that sat in a pan is treated as gray water.' }] },
+  { body: [
+    { t: 'Dry the closet platform, the wall cavities and the slab, with readings every day. See ' },
+    { t: 'structural drying', href: '/structural-drying' },
+    { t: '.' },
+  ] },
+  { lead: 'Treat:', body: [{ t: 'AC closets are dark, warm and wet, so every surface gets an antimicrobial before rebuild.' }] },
+  { lead: 'Rebuild:', body: [{ t: 'drywall, baseboard, the closet platform, insulation and flooring.' }] },
+];
+
+const prevention = [
+  [{ t: 'Flush the condensate line with a cup of white vinegar every one to three months during cooling season.' }],
+  [{ t: 'Change the filter every one to three months.' }],
+  [{ t: 'Make sure the air handler has a working float switch and a secondary pan.' }],
+  [{ t: 'Have the system serviced once or twice a year.' }],
+  [{ t: 'Watch the emergency drain outside the window.' }],
+  [{ t: 'Put a water sensor in the AC closet or the attic pan.' }],
+];
+
+const faqs = [
+  { q: 'How long does an AC closet take to dry?', a: 'Usually two to four days with commercial equipment.' },
+  { q: 'Why is there a stain under the attic unit?', a: 'The secondary pan or drain line overflowed and soaked the insulation and drywall below.' },
+  { q: 'Will the musty smell go away on its own?', a: 'Rarely. It usually means moisture or mold is still in the closet, the platform or the ducts.' },
+  { q: 'I have a rental or vacation home and nobody was there for days.', a: 'That is when overflows do the most damage. We document every affected area for the owner and the insurer.' },
+];
+
+const heroImage = {
+  src: '/images/hero-ac-leak-water-damage-apopka.jpg',
+  srcset: '/images/hero-ac-leak-water-damage-apopka-700.jpg 700w, /images/hero-ac-leak-water-damage-apopka.jpg 1200w',
+  webpSrcset: '/images/hero-ac-leak-water-damage-apopka-700.webp 700w, /images/hero-ac-leak-water-damage-apopka.webp 1200w',
+  alt: 'Homeowner checking the thermostat in an Apopka home hallway',
+  width: 1200,
+  height: 1020,
+};
+const splitImage = {
+  src: '/images/thermostat-apopka-home.jpg',
+  srcset: '/images/thermostat-apopka-home-700.jpg 700w, /images/thermostat-apopka-home.jpg 1080w',
+  webpSrcset: '/images/thermostat-apopka-home-700.webp 700w, /images/thermostat-apopka-home.webp 1080w',
+  alt: 'Digital thermostat on the wall of an Apopka home',
+  width: 1080,
+  height: 810,
+};
+
+const stepText = (s) => (s.lead ? `${s.lead} ` : '') + s.body.map((x) => x.t).join('');
+const jsonLd = graphSchema([
+  businessSchema(),
+  websiteSchema(),
+  webPageSchema({ canonical, title, description, image: heroImage.src }),
+  serviceSchema({ canonical, name: 'AC Leak Water Damage', description }),
+  faqSchema(faqs),
+  howToSchema('How do you clean up AC water damage?', steps.map((s) => ({ text: stepText(s) }))),
+]);
+---
+<Base title={title} description={description} canonical={canonical}
+      ogImage="/images/og-ac-leak-water-damage-apopka.jpg" ogImageAlt={heroImage.alt}
+      jsonLd={jsonLd} currentPath="/ac-leak-water-damage">
+  <Hero h1={h1} intro={intro} image={heroImage} />
+  <TrustBand chips={chips} />
+
+  <Section heading="Why do Apopka AC drain lines clog in summer?">
+    <div class="prose">
+      <p>The constant moisture feeds algae and slime inside the condensate line. Add dust, insects and mold spores, and the line closes up. Once that happens, the water spills over the edge of the drain pan. That is why most overflows happen in the middle of the cooling season, when the system never gets a rest.</p>
+    </div>
+  </Section>
+
+  <Section variant="section--ice" heading="Where does the water show up?">
+    <div class="prose" style="margin-bottom:32px">
+      <p>It depends on where your air handler sits.</p>
+    </div>
+    <Cards items={whereCards} />
+  </Section>
+
+  <Section heading="What are the warning signs of an air handler leak?">
+    <div class="split">
+      <CheckList items={warningSigns} />
+      <SplitImage image={splitImage} />
+    </div>
+  </Section>
+
+  <section class="section section--ice">
+    <div class="container">
+      <div class="section-head">
+        <h2>Should I turn off my AC if it is leaking?</h2>
+      </div>
+      <div class="prose">
+        <p>Yes. Turn it off at the thermostat, and at the breaker if water is near the unit's electrical parts. That stops new condensate from forming. Run it again only once your HVAC tech has cleared the line, because a working system helps lower the humidity while the house dries.</p>
+      </div>
+      <div class="section-head" style="margin-top:56px">
+        <h2>What causes an AC overflow besides a clogged line?</h2>
+      </div>
+      <CheckList items={causes} />
+    </div>
+  </section>
+
+  <Section variant="section--dark" heading="How do you clean up AC water damage?">
+    <Steps items={steps} dark={true} />
+    <div class="prose" style="margin-top:32px">
+      <p>Your HVAC tech clears the line or replaces the pan. We handle everything the water touched.</p>
+    </div>
+  </Section>
+
+  <Section heading="Can an AC leak turn into mold?">
+    <div class="prose">
+      <p>Yes, and fast. A slow overflow that runs a week or two unnoticed often leaves growth on the back of the drywall, under the platform and inside the return plenum, where the system can spread spores through the ducts. Watch for a sour, earthy smell when the AC starts, dark speckles near the unit, or allergy symptoms that get worse indoors. See <a href="/mold-remediation">mold remediation in Apopka</a>.</p>
+    </div>
+  </Section>
+
+  <section class="section section--ice">
+    <div class="container">
+      <div class="section-head">
+        <h2>Is AC leak damage covered by insurance?</h2>
+      </div>
+      <div class="prose">
+        <p>A sudden overflow is often covered. Damage from a leak that went on for weeks, or from skipped maintenance, is often not. Photos and moisture logs from the first visit help. See <a href="/resources/who-pays-for-water-damage-florida">who pays for water damage in Florida</a>.</p>
+      </div>
+      <div class="section-head" style="margin-top:56px">
+        <h2>How do I stop it from happening again?</h2>
+      </div>
+      <CheckList items={prevention} />
+      <div class="prose" style="margin-top:32px">
+        <p>The full how-to is in <Seg segments={[{ t: 'AC drain line tips for Apopka homes', pending: '/resources/apopka-ac-drain-line-tips' }]} />.</p>
+      </div>
+    </div>
+  </section>
+
+  <Faq heading="AC leak questions" faqs={faqs} />
+  <FinalCta heading="AC flooding your closet right now?"
+            line={[
+              { t: 'Turn the system off and call (407) 787-9139. For everything else we handle, see ' },
+              { t: 'water damage restoration in Apopka', href: '/' },
+              { t: '.' },
+            ]} />
+</Base>

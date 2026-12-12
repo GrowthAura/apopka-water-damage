@@ -1,0 +1,188 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import TrustBand from '../components/TrustBand.astro';
+import Section from '../components/Section.astro';
+import Cards from '../components/Cards.astro';
+import Steps from '../components/Steps.astro';
+import CheckList from '../components/CheckList.astro';
+import SplitImage from '../components/SplitImage.astro';
+import Faq from '../components/Faq.astro';
+import FinalCta from '../components/FinalCta.astro';
+import {
+  SITE, businessSchema, websiteSchema, webPageSchema, serviceSchema,
+  faqSchema, howToSchema, graphSchema,
+} from '../data/site.ts';
+
+// Source of truth: paste-updates/03-emergency-water-extraction.md (verbatim).
+const title = 'Emergency Water Extraction Apopka, FL | Wet Carpet, LVP & Tile';
+const description = 'Standing water or soaked carpet in your Apopka home? Truck-mount extraction any hour, with floor-by-floor decisions on what can be saved. Call (407) 787-9139.';
+const canonical = `${SITE.domain}/emergency-water-extraction`;
+
+const h1 = 'Emergency Water Extraction and Wet Floor Cleanup in Apopka, FL';
+const intro = [
+  { t: 'On an Apopka slab, standing water has nowhere to drain. It spreads under the baseboards, wicks up the drywall and soaks into the carpet pad and tack strip, and the humidity slows natural evaporation almost to nothing. Water left overnight does far more damage than the same water pulled out in the first hour. Our crew arrives with truck-mounted and portable extractors, gets the water out, decides floor by floor what can be saved, and sets up drying on the same visit.' },
+];
+const chips = [
+  'Truck-mount extraction',
+  'Carpet, LVP, tile and hardwood',
+  'Slab checked under the flooring',
+  'Drying started the same visit',
+];
+
+const beforeCrew = [
+  [{ t: 'Shut off the main valve, near the front hose bib or in the garage.' }],
+  [{ t: 'Turn off the breakers for any room where water touches outlets or cords.' }],
+  [{ t: 'Photograph everything before you move it.' }],
+  [{ t: 'Put furniture legs on foil or blocks.' }],
+  [{ t: 'Move rugs, papers, shoes and electronics to a dry room.' }],
+  [{ t: 'Keep the windows closed.' }],
+  [{ t: 'If the water smells like sewage or came in from outside, do not touch it. Tell us on the phone.' }],
+];
+
+const steps = [
+  { lead: 'Safety and source:', body: [{ t: 'the water confirmed off, the breakers checked, the water type identified.' }] },
+  { lead: 'Moisture mapping first:', body: [{ t: 'meters and a thermal camera show where the water went under the flooring and into the walls, not just where the puddle is.' }] },
+  { lead: 'Bulk removal:', body: [{ t: 'truck-mounted extraction runs long hoses from outside, so no heavy unit has to sit in the wet room. Submersible pumps handle deep water in garages.' }] },
+  { lead: 'Carpet and pad:', body: [{ t: 'weighted tools press the water out of both layers.' }] },
+  { lead: 'Hard floors:', body: [{ t: 'squeegeed and vacuumed, then checked for water trapped underneath.' }] },
+  { lead: 'Drying setup:', body: [
+    { t: 'air movers and commercial dehumidifiers go in right away. See ' },
+    { t: 'structural drying in Apopka', href: '/structural-drying' },
+    { t: '.' },
+  ] },
+];
+
+const floorCards = [
+  { title: 'Carpet', body: [{ t: 'often yes, if the water was clean and extraction started within a day or two. The pad is usually replaced, because it holds water for days and is where odor and mold start. Carpet soaked with sewage or flood water has to go.' }] },
+  { title: 'Luxury vinyl plank', body: [{ t: 'it is common in newer Apopka homes and waterproof on top, but not as an installed floor. Water slips through the seams and gets trapped against the slab. Click-lock floating planks wet with clean water can often be lifted, the slab dried, and the same planks put back. Glued-down LVP is harder to save.' }] },
+  { title: 'Laminate', body: [{ t: 'the fiberboard core swells at the seams and does not recover. It is usually replaced.' }] },
+  { title: 'Tile', body: [{ t: 'the tile is waterproof, but the grout and thinset are not. Hollow-sounding or loose tiles mean water got underneath. Sound tile usually stays, with drying focused on the walls and baseboards.' }] },
+  { title: 'Hardwood and engineered', body: [{ t: 'wood starts cupping within hours. Drying mats pull water up through the boards. Many cupped floors flatten as they dry. Do not sand until the readings match the dry areas, or the floor crowns later.' }] },
+];
+
+const sources = [
+  [
+    { t: 'AC closets overflowing into the hallway carpet. See ' },
+    { t: 'AC leak water damage in Apopka', href: '/ac-leak-water-damage' },
+    { t: '.' },
+  ],
+  [
+    { t: 'Supply lines and fittings failing in 1970s to 1990s homes, and garage water heaters letting go. See ' },
+    { t: 'burst pipe water damage', href: '/burst-pipe-water-damage' },
+    { t: '.' },
+  ],
+  [
+    { t: 'Water pushing up from under the slab. See ' },
+    { t: 'slab leak water damage', href: '/slab-leak-water-damage' },
+    { t: '.' },
+  ],
+  [
+    { t: 'Storm water coming in under the sliders and garage doors. See ' },
+    { t: 'flood damage cleanup', href: '/flood-damage-cleanup' },
+    { t: '.' },
+  ],
+  [{ t: 'Toilet and tub overflows reaching the bedroom carpet.' }],
+];
+
+const notEnough = [
+  [{ t: 'A musty smell that gets stronger instead of fading' }],
+  [{ t: 'Baseboards that swell or pull away from the wall' }],
+  [{ t: 'Carpet that still feels damp, or smells sour, after a day' }],
+  [{ t: 'LVP that lifts, gaps or feels soft' }],
+  [{ t: 'Paint bubbling at the bottom of the walls' }],
+  [{ t: 'A bedroom or closet next to the leak that smells, which usually means the pad was never replaced' }],
+];
+
+const faqs = [
+  { q: 'Is extraction the same as restoration?', a: 'No. Extraction removes the water. Restoration includes the drying, cleaning, mold prevention and repairs. Extraction is just the most urgent first step.' },
+  { q: 'Can you reach upstairs rooms and condos?', a: 'Yes. We use portable extractors and long hose runs from the truck.' },
+  { q: 'Should I run the AC?', a: 'Yes, if the AC itself is not the source. It helps, but it is not enough on its own.' },
+  { q: 'Do I need to leave home?', a: 'For clean-water jobs, usually not.' },
+  { q: 'New construction home?', a: "New slabs can still be releasing construction moisture. Have the slab tested before any flooring goes back, and keep the records in case the builder's warranty applies." },
+];
+
+const heroImage = {
+  src: '/images/hero-emergency-water-extraction-apopka.jpg',
+  srcset: '/images/hero-emergency-water-extraction-apopka-700.jpg 700w, /images/hero-emergency-water-extraction-apopka.jpg 1200w',
+  webpSrcset: '/images/hero-emergency-water-extraction-apopka-700.webp 700w, /images/hero-emergency-water-extraction-apopka.webp 1200w',
+  alt: 'Worker in protective gear vacuuming a living room floor in an Apopka home',
+  width: 1200,
+  height: 1020,
+};
+const splitImage = {
+  src: '/images/carpet-cleaning-apopka-home.jpg',
+  srcset: '/images/carpet-cleaning-apopka-home-700.jpg 700w, /images/carpet-cleaning-apopka-home.jpg 1080w',
+  webpSrcset: '/images/carpet-cleaning-apopka-home-700.webp 700w, /images/carpet-cleaning-apopka-home.webp 1080w',
+  alt: 'Gloved hand scrubbing a wet carpet with cleaning solution',
+  width: 1080,
+  height: 810,
+};
+
+const stepText = (s) => (s.lead ? `${s.lead} ` : '') + s.body.map((x) => x.t).join('');
+const jsonLd = graphSchema([
+  businessSchema(),
+  websiteSchema(),
+  webPageSchema({ canonical, title, description, image: heroImage.src }),
+  serviceSchema({ canonical, name: 'Emergency Water Extraction', description }),
+  faqSchema(faqs),
+  howToSchema('What does the crew do on arrival?', steps.map((s) => ({ text: stepText(s) }))),
+]);
+---
+<Base title={title} description={description} canonical={canonical}
+      ogImage="/images/og-emergency-water-extraction-apopka.jpg" ogImageAlt={heroImage.alt}
+      jsonLd={jsonLd} currentPath="/emergency-water-extraction">
+  <Hero h1={h1} intro={intro} image={heroImage} />
+  <TrustBand chips={chips} />
+
+  <Section heading="How fast can standing water be pumped out of an Apopka home?">
+    <div class="prose">
+      <p>A crew is sent as soon as you call. Once it is on site, a single room is usually extracted within one to two hours. Whole-home losses take longer. Every gallon pulled out as liquid is a gallon the dehumidifiers do not have to fight for days.</p>
+    </div>
+  </Section>
+
+  <Section variant="section--ice" heading="What can I do before the crew gets here?">
+    <div class="split">
+      <CheckList items={beforeCrew} />
+      <SplitImage image={splitImage} />
+    </div>
+  </Section>
+
+  <Section variant="section--dark" heading="What does the crew do on arrival?">
+    <Steps items={steps} dark={true} />
+  </Section>
+
+  <Section heading="Can my wet floors be saved?">
+    <Cards items={floorCards} />
+  </Section>
+
+  <Section variant="section--ice" heading="What is the difference between a shop vac and professional extraction?">
+    <div class="prose">
+      <p>A shop vac holds a few gallons and only pulls from the surface. It is fine for a small spill. Truck-mounted extraction runs continuously, pulls water from deep in the carpet and pad, and dumps it straight into the truck. Using the right equipment from the start can shorten drying by days, and it is often the difference between saving a floor and replacing it.</p>
+    </div>
+  </Section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Where do extraction calls in Apopka usually come from?</h2>
+      </div>
+      <CheckList items={sources} />
+      <div class="section-head" style="margin-top:56px">
+        <h2>How do I know the extraction was not enough?</h2>
+      </div>
+      <div class="prose" style="margin-bottom:24px">
+        <p>Over the next few days, watch for:</p>
+      </div>
+      <CheckList items={notEnough} />
+    </div>
+  </section>
+
+  <Faq heading="Extraction questions" faqs={faqs} />
+  <FinalCta heading="Standing water right now?"
+            line={[
+              { t: 'Call (407) 787-9139. For everything we handle, see ' },
+              { t: 'water damage restoration in Apopka', href: '/' },
+              { t: '.' },
+            ]} />
+</Base>

@@ -1,0 +1,6 @@
+---
+// Renders inline text segments. { t } = plain text, { t, href } = link,
+// { t, pending } = anchor whose target page is not built yet (plain text).
+const { segments } = Astro.props;
+---
+{segments.map((s) => s.href ? <a href={s.href}>{s.t}</a> : <Fragment>{s.t}</Fragment>)}

@@ -1,0 +1,13 @@
+---
+const { variant = '', heading } = Astro.props;
+---
+<section class={`section ${variant}`}>
+  <div class="container">
+    {heading && (
+      <div class="section-head">
+        <h2>{heading}</h2>
+      </div>
+    )}
+    <slot />
+  </div>
+</section>

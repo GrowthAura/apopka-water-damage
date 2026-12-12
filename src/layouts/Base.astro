@@ -1,0 +1,118 @@
+---
+import '../styles/global.css';
+import { SITE, NAV, SERVICES, GUIDES } from '../data/site.ts';
+
+const {
+  title,
+  description,
+  canonical,
+  ogImage,
+  ogImageAlt,
+  jsonLd,
+  currentPath = '',
+  noindex = false,
+} = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {noindex && <meta name="robots" content="noindex" />}
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonical} />
+  {ogImage && <meta property="og:image" content={`${SITE.domain}${ogImage}`} />}
+  {ogImage && <meta property="og:image:width" content="1200" />}
+  {ogImage && <meta property="og:image:height" content="630" />}
+  {ogImageAlt && <meta property="og:image:alt" content={ogImageAlt} />}
+  <meta name="twitter:card" content="summary_large_image" />
+  {ogImage && <meta name="twitter:image" content={`${SITE.domain}${ogImage}`} />}
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="/" aria-label={`${SITE.brand}, home`}>
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.7s6.5 7 6.5 11.3a6.5 6.5 0 1 1-13 0C5.5 9.7 12 2.7 12 2.7Z" fill="#4FD8E8"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5" stroke="#052A3F" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </span>
+        <span>
+          <span class="brand-name">Apopka Water Damage</span><br />
+          <span class="brand-sub">Restoration · Apopka, FL</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" onclick="var n=document.getElementById('site-nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <a href="/" aria-current={currentPath === '/' ? 'page' : undefined}>Home</a>
+        <div class="nav-dropdown">
+          <button class="nav-drop-btn" type="button" aria-haspopup="true">Services</button>
+          <div class="nav-drop-panel">
+            {SERVICES.map((s) => (
+              <a href={s.href} aria-current={currentPath === s.href ? 'page' : undefined}>{s.name}</a>
+            ))}
+          </div>
+        </div>
+        <a href="/about" aria-current={currentPath === '/about' ? 'page' : undefined}>About</a>
+        <a href="/contact" aria-current={currentPath === '/contact' ? 'page' : undefined}>Contact</a>
+        <a class="phone-pill" href={SITE.tel}>{SITE.phone}</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <slot />
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">{SITE.brand}</p>
+          <p>Serving {SITE.areaLine}</p>
+          <p><a class="phone-pill" href={SITE.tel}>{SITE.phone}</a></p>
+        </div>
+        <div>
+          <h3>Services</h3>
+          <ul>
+            {SERVICES.map((s) => (
+              <li><a href={s.href}>{s.name}</a></li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3>Guides &amp; Company</h3>
+          <ul>
+            {GUIDES.map((g) => (
+              <li><a href={g.href}>{g.name}</a></li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <p class="footer-address">{SITE.areaLine}</p>
+          <p>Open 24 hours, 7 days a week</p>
+          <p><a class="footer-phone" href={SITE.tel}>{SITE.phone}</a></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        {SITE.brand} &middot; {SITE.areaLine} &middot; {SITE.phone}
+      </div>
+    </div>
+  </footer>
+
+  <a class="callpill" href={SITE.tel} aria-label={`Call ${SITE.phone}`}>{SITE.phone}</a>
+</body>
+</html>

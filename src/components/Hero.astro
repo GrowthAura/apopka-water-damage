@@ -1,0 +1,40 @@
+---
+import Seg from './Seg.astro';
+import { SITE } from '../data/site.ts';
+
+// Hero: Everett dark panel structure, water gradient, wave into trust band.
+// Button 1 = phone number only. Button 2 = Request Emergency Help, equal size.
+const { h1, intro, image } = Astro.props;
+---
+<section class:list={['hero', { 'hero--no-photo': !image }]}>
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <h1>{h1}</h1>
+        <p class="lede"><Seg segments={intro} /></p>
+        <div class="hero-cta-row">
+          <a class="btn-call" href={SITE.tel}>{SITE.phone}</a>
+          <a class="btn-secondary" href={SITE.tel}>Request Emergency Help</a>
+        </div>
+      </div>
+      {image && (
+        <div class="hero-photo">
+          <picture>
+            <source type="image/webp" srcset={image.webpSrcset} sizes="(max-width: 1020px) 100vw, 500px" />
+            <img src={image.src} srcset={image.srcset} sizes="(max-width: 1020px) 100vw, 500px"
+                 alt={image.alt} width={image.width} height={image.height} fetchpriority="high" />
+          </picture>
+        </div>
+      )}
+    </div>
+  </div>
+  <svg class="hero-wave" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="trust-grad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#0B4F6C" />
+        <stop offset="1" stop-color="#0E6E8C" />
+      </linearGradient>
+    </defs>
+    <path d="M0,32 C240,56 480,4 720,20 C960,36 1200,52 1440,24 L1440,56 L0,56 Z" fill="url(#trust-grad)" />
+  </svg>
+</section>

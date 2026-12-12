@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, SERVICES, GUIDES } from '../data/site.ts';
+---
+<Base title="Page Not Found | Apopka Water Damage Restoration"
+      description="The page you are looking for is not on this site. Go back to the Apopka Water Damage Restoration homepage or call (407) 787-9139, day or night."
+      canonical={`${SITE.domain}/404`} noindex={true}>
+  <section class="section">
+    <div class="container sitemap-page">
+      <h1>Page Not Found</h1>
+      <p>Sorry, the page you are looking for is not here. It may have moved, or the address may have a mistake in it.</p>
+      <p>Call Apopka Water Damage Restoration at <a href={SITE.tel}>{SITE.phone}</a>, day or night, or use one of these pages:</p>
+      <ul>
+        <li><a href="/">Water Damage Restoration in Apopka, FL</a></li>
+        {SERVICES.map((s) => <li><a href={s.href}>{s.label}</a></li>)}
+        {GUIDES.map((g) => <li><a href={g.href}>{g.label}</a></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>

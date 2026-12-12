@@ -1,0 +1,20 @@
+---
+import Seg from './Seg.astro';
+import { SITE } from '../data/site.ts';
+
+// Final CTA: paste heading + line verbatim, equal buttons, wave from FAQ ice.
+const { heading, line } = Astro.props;
+---
+<section class="final-cta">
+  <svg class="final-cta-wave" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,32 C240,56 480,4 720,20 C960,36 1200,52 1440,24 L1440,56 L0,56 Z" fill="#EDF5F9" />
+  </svg>
+  <div class="container">
+    <h2>{heading}</h2>
+    <p><Seg segments={line} /></p>
+    <div class="hero-cta-row">
+      <a class="btn-call" href={SITE.tel}>{SITE.phone}</a>
+      <a class="btn-secondary" href={SITE.tel}>Request Emergency Help</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,12 @@
+---
+import Seg from './Seg.astro';
+const { items, dark = false } = Astro.props;
+---
+<div class={`steps ${dark ? 'steps--dark' : ''}`}>
+  {items.map((s, i) => (
+    <div class="step">
+      <span class="num">{i + 1}</span>
+      <p>{s.lead && <><b>{s.lead}</b>{' '}</>}<Seg segments={s.body} /></p>
+    </div>
+  ))}
+</div>

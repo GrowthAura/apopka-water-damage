@@ -1,0 +1,7 @@
+---
+import Seg from './Seg.astro';
+const { items } = Astro.props;
+---
+<ul class="check-list">
+  {items.map((it) => <li><Seg segments={it} /></li>)}
+</ul>

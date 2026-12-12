@@ -1,0 +1,12 @@
+---
+import Seg from './Seg.astro';
+const { items } = Astro.props;
+---
+<div class="cards-3">
+  {items.map((c) => (
+    <div class="card">
+      {c.title && <h3>{c.title}</h3>}
+      <p><Seg segments={c.body} /></p>
+    </div>
+  ))}
+</div>
